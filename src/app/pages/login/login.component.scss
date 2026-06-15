@@ -1,0 +1,207 @@
+.login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* IZQUIERDO */
+.login-left {
+  flex: 1;
+  background: linear-gradient(160deg, #0a1f0a, #0d2e0d, #111);
+  border-right: 1px solid #1f2e1f;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 28px;
+  color: #4ade80;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4ade80;
+  letter-spacing: .04em;
+}
+
+.brand-slogan {
+  h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #c8d8c8;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  p {
+    font-size: 15px;
+    color: #4ade80;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+}
+
+/* Círculos decorativos */
+.decoracion { position: absolute; bottom: 0; left: 0; right: 0; height: 300px; }
+
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid #1f2e1f;
+}
+
+.c1 { width: 300px; height: 300px; bottom: -150px; left: -80px; background: rgba(34,197,94,.03); }
+.c2 { width: 200px; height: 200px; bottom: -80px;  left: 80px;  background: rgba(34,197,94,.04); }
+.c3 { width: 120px; height: 120px; bottom: 20px;   left: 200px; background: rgba(34,197,94,.05); }
+
+/* DERECHO */
+.login-right {
+  width: 480px;
+  background: #0a0a0a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-header { display: flex; flex-direction: column; gap: 4px; }
+
+.login-titulo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #c8d8c8;
+}
+
+.login-sub {
+  font-size: 13px;
+  color: #4a5e4a;
+}
+
+/* ERROR */
+.error-msg {
+  background: #2e0d0d;
+  border: 1px solid #5a1f1f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #e05252;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* FORM */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  label {
+    font-size: 11px;
+    color: #4a5e4a;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.olvidaste {
+  font-size: 11px;
+  color: #4ade80;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+.input-wrap {
+  width: 100%;
+  input { width: 100%; }
+}
+
+.recordar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recordar-lbl {
+  font-size: 13px;
+  color: #7a9a7a;
+  cursor: pointer;
+}
+
+.btn-login {
+  width: 100%;
+}
+
+/* HINT */
+.hint-box {
+  background: #0d1a0d;
+  border: 1px solid #1f2e1f;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hint-titulo {
+  font-size: 11px;
+  color: #4ade80;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 2px;
+}
+
+.hint-dato {
+  font-size: 12px;
+  color: #7a9a7a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  i { color: #4a5e4a; font-size: 11px; }
+}
+
+.input-icon-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4a5e4a;
+  font-size: 14px;
+  z-index: 1;
+}
+
+.input-con-icono {
+  width: 100%;
+  padding-left: 36px !important;
+}

@@ -1,0 +1,84 @@
+<div class="analisis-container">
+
+  <div class="page-header">
+    <h2 class="page-title">Análisis</h2>
+    <span class="page-sub">Seguimiento de tu presupuesto mensual</span>
+  </div>
+
+  <!-- SELECTOR DE MES -->
+  <div class="mes-selector">
+    <button class="mes-arrow" (click)="cambiarMes(-1)">
+      <i class="pi pi-chevron-left"></i>
+    </button>
+    <div class="mes-info">
+      <span class="mes-nombre">{{ nombreMes }}</span>
+      <span class="mes-anio">{{ anioActual }}</span>
+    </div>
+    <button class="mes-arrow" (click)="cambiarMes(1)">
+      <i class="pi pi-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- ESTADO -->
+  <div class="estado-card" [ngClass]="estadoPresupuesto.tipo">
+    <div class="estado-icon">
+      <i [class]="estadoPresupuesto.icono"></i>
+    </div>
+    <div class="estado-texto">
+      <span class="estado-titulo">{{ estadoPresupuesto.titulo }}</span>
+      <span class="estado-msg">{{ estadoPresupuesto.mensaje }}</span>
+    </div>
+  </div>
+
+  <!-- PRESUPUESTO -->
+  <p-card styleClass="presupuesto-card">
+    <div class="presupuesto-header">
+      <span class="presupuesto-label">Presupuesto</span>
+      <button class="editar-btn">
+        <i class="pi pi-pencil"></i> Editar
+      </button>
+    </div>
+
+    <div class="presupuesto-monto">
+      {{ presupuesto | currency:'USD':'symbol':'1.2-2' }}
+    </div>
+
+    <p-progressBar
+      [value]="porcentajeGastado"
+      [showValue]="false"
+      styleClass="presupuesto-bar">
+    </p-progressBar>
+
+    <div class="presupuesto-info">
+      <span class="disponible-txt">
+        Te quedan <strong>{{ disponible | currency:'USD':'symbol':'1.2-2' }}</strong> disponibles de tu presupuesto.
+      </span>
+      <span class="gastado-txt">Gastado: {{ gastado | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+  </p-card>
+
+  <!-- RESUMEN MENSUAL -->
+  <p-card styleClass="resumen-card">
+    <div class="resumen-titulo">Resumen mensual</div>
+
+    <div class="resumen-row">
+      <span class="resumen-lbl">Ingresos</span>
+      <span class="resumen-val ingreso">+ {{ resumen.ingresos | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+
+    <p-divider styleClass="resumen-divider"></p-divider>
+
+    <div class="resumen-row">
+      <span class="resumen-lbl">Gastos</span>
+      <span class="resumen-val gasto">- {{ resumen.gastos | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+
+    <p-divider styleClass="resumen-divider"></p-divider>
+
+    <div class="resumen-row">
+      <span class="resumen-lbl">Balance</span>
+      <span class="resumen-val balance">{{ resumen.balance | currency:'USD':'symbol':'1.2-2' }}</span>
+    </div>
+  </p-card>
+
+</div>

@@ -1,0 +1,154 @@
+<div class="metas-container">
+
+  <div class="page-header">
+    <div class="header-top">
+      <div>
+        <h2 class="page-title">Metas de ahorro</h2>
+        <span class="page-sub">Seguimiento de tus objetivos financieros</span>
+      </div>
+      <p-button
+        label="Nueva meta"
+        icon="pi pi-plus"
+        (onClick)="abrirDialog()">
+      </p-button>
+    </div>
+  </div>
+
+  <!-- RESUMEN RÁPIDO -->
+ <!-- RESUMEN RÁPIDO -->
+<div class="resumen-grid">
+  <div class="resumen-card">
+    <span class="resumen-lbl">Total metas</span>
+    <span class="resumen-val">{{ metas.length }}</span>
+  </div>
+  <div class="resumen-card">
+    <span class="resumen-lbl">Total ahorrado</span>
+    <span class="resumen-val verde">
+      {{ totalAhorrado | currency:'USD':'symbol':'1.2-2' }}
+    </span>
+  </div>
+  <div class="resumen-card">
+    <span class="resumen-lbl">Total objetivo</span>
+    <span class="resumen-val">
+      {{ totalObjetivo | currency:'USD':'symbol':'1.2-2' }}
+    </span>
+  </div>
+</div>
+
+  <!-- LISTA DE METAS -->
+  <div class="metas-grid">
+    <div class="meta-card" *ngFor="let meta of metas" [ngClass]="getEstado(meta)">
+
+      <div class="meta-header">
+        <div class="meta-icon">
+          <i [class]="meta.icono"></i>
+        </div>
+        <div class="meta-info">
+          <span class="meta-nombre">{{ meta.nombre }}</span>
+          <span class="meta-desc">{{ meta.descripcion }}</span>
+        </div>
+        <button class="eliminar-btn" (click)="eliminarMeta(meta.id)">
+          <i class="pi pi-trash"></i>
+        </button>
+      </div>
+
+      <div class="meta-progress">
+        <p-progressBar
+          [value]="getPorcentaje(meta)"
+          [showValue]="false"
+          styleClass="meta-bar">
+        </p-progressBar>
+        <div class="meta-amounts">
+          <span class="ahorrado">{{ meta.ahorrado | currency:'USD':'symbol':'1.2-2' }} ahorrado</span>
+          <span class="objetivo">Meta: {{ meta.objetivo | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+      </div>
+
+      <div class="meta-footer">
+        <span class="meta-fecha">
+          <i class="pi pi-calendar"></i> {{ meta.fechaMeta }}
+        </span>
+        <span class="meta-pct" [ngClass]="getEstado(meta)">
+          {{ getPorcentaje(meta) }}%
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DIALOG NUEVA META -->
+  <p-dialog
+    header="Nueva meta de ahorro"
+    [(visible)]="mostrarDialog"
+    [modal]="true"
+    [style]="{ width: '420px' }"
+    styleClass="meta-dialog">
+
+    <div class="dialog-form">
+
+      <div class="form-group">
+        <label>Nombre de la meta</label>
+        <input
+          pInputText
+          type="text"
+          placeholder="Ej: Viaje, Laptop..."
+          [(ngModel)]="nuevaMeta.nombre" />
+      </div>
+
+      <div class="form-group">
+        <label>Descripción</label>
+        <input
+          pInputText
+          type="text"
+          placeholder="Descripción breve..."
+          [(ngModel)]="nuevaMeta.descripcion" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Monto objetivo ($)</label>
+          <p-inputNumber
+            [(ngModel)]="nuevaMeta.objetivo"
+            mode="currency"
+            currency="USD"
+            locale="en-US">
+          </p-inputNumber>
+        </div>
+        <div class="form-group">
+          <label>Ya ahorrado ($)</label>
+          <p-inputNumber
+            [(ngModel)]="nuevaMeta.ahorrado"
+            mode="currency"
+            currency="USD"
+            locale="en-US">
+          </p-inputNumber>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Fecha límite</label>
+        <input
+          pInputText
+          type="text"
+          placeholder="Ej: Dic 2026"
+          [(ngModel)]="nuevaMeta.fechaMeta" />
+      </div>
+
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        (onClick)="mostrarDialog = false">
+      </p-button>
+      <p-button
+        label="Guardar meta"
+        icon="pi pi-check"
+        (onClick)="guardarMeta()">
+      </p-button>
+    </ng-template>
+
+  </p-dialog>
+
+</div>

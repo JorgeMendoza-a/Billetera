@@ -1,0 +1,153 @@
+<div class="perfil-container">
+
+  <div class="page-header">
+    <h2 class="page-title">Perfil</h2>
+    <span class="page-sub">Configuración de tu cuenta</span>
+  </div>
+
+  <!-- TARJETA DE USUARIO -->
+  <div class="usuario-card">
+    <div class="avatar-wrapper">
+      <div class="avatar">{{ iniciales }}</div>
+      <div class="avatar-badge" *ngIf="usuario.verificado">
+        <i class="pi pi-check"></i>
+      </div>
+    </div>
+
+    <div class="usuario-info">
+      <div class="usuario-nombre">
+        {{ usuario.nombre }}
+        <p-tag
+          *ngIf="usuario.verificado"
+          value="Verificado"
+          severity="success"
+          styleClass="tag-verificado">
+        </p-tag>
+      </div>
+      <span class="usuario-email">{{ usuario.email }}</span>
+      <span class="usuario-desde">Miembro desde {{ usuario.cuentaDesde }}</span>
+    </div>
+
+    <p-button
+      icon="pi pi-pencil"
+      label="Editar"
+      styleClass="btn-editar"
+      (onClick)="manejarAccion('editar')">
+    </p-button>
+  </div>
+
+  <!-- STATS RÁPIDOS -->
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-val">$12,480</span>
+      <span class="stat-lbl">Saldo actual</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-val">8</span>
+      <span class="stat-lbl">Movimientos</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-val">3</span>
+      <span class="stat-lbl">Metas activas</span>
+    </div>
+  </div>
+
+  <!-- DATOS PERSONALES -->
+  <p-card styleClass="datos-card">
+    <div class="datos-titulo">Información de la cuenta</div>
+    <div class="dato-row">
+      <div class="dato-left">
+        <i class="pi pi-phone"></i>
+        <span class="dato-lbl">Teléfono</span>
+      </div>
+      <span class="dato-val">{{ usuario.telefono }}</span>
+    </div>
+    <p-divider styleClass="dato-divider"></p-divider>
+    <div class="dato-row">
+      <div class="dato-left">
+        <i class="pi pi-id-card"></i>
+        <span class="dato-lbl">Documento</span>
+      </div>
+      <span class="dato-val">{{ usuario.documento }}</span>
+    </div>
+    <p-divider styleClass="dato-divider"></p-divider>
+    <div class="dato-row">
+      <div class="dato-left">
+        <i class="pi pi-envelope"></i>
+        <span class="dato-lbl">Correo</span>
+      </div>
+      <span class="dato-val">{{ usuario.email }}</span>
+    </div>
+  </p-card>
+
+  <!-- MENÚ DE OPCIONES -->
+  <p-card styleClass="menu-card">
+    <div class="opcion-row"
+      *ngFor="let op of opciones; let last = last"
+      (click)="manejarAccion(op.accion)">
+      <div class="opcion-icon">
+        <i [class]="op.icono"></i>
+      </div>
+      <div class="opcion-texto">
+        <span class="opcion-titulo">{{ op.titulo }}</span>
+        <span class="opcion-desc">{{ op.descripcion }}</span>
+      </div>
+      <i class="pi pi-chevron-right opcion-arrow"></i>
+      <p-divider *ngIf="!last" styleClass="opcion-divider"></p-divider>
+    </div>
+  </p-card>
+
+  <!-- CERRAR SESIÓN -->
+  <p-button
+    label="Cerrar sesión"
+    icon="pi pi-sign-out"
+    severity="danger"
+    styleClass="btn-logout"
+    (onClick)="cerrarSesion()">
+  </p-button>
+
+  <!-- DIALOG EDITAR PERFIL -->
+  <p-dialog
+    header="Editar perfil"
+    [(visible)]="mostrarDialog"
+    [modal]="true"
+    [style]="{ width: '420px' }"
+    styleClass="perfil-dialog">
+
+    <div class="dialog-form">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input pInputText type="text" [(ngModel)]="usuarioEdit.nombre" />
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input pInputText type="email" [(ngModel)]="usuarioEdit.email" />
+      </div>
+      <div class="form-group">
+        <label>Teléfono</label>
+        <input pInputText type="text" [(ngModel)]="usuarioEdit.telefono" />
+      </div>
+      <div class="form-group">
+        <label>Número de documento</label>
+        <input pInputText type="text" [(ngModel)]="usuarioEdit.documento" />
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Cancelar"
+        severity="secondary"
+        (onClick)="mostrarDialog = false">
+      </p-button>
+      <p-button
+        label="Guardar cambios"
+        icon="pi pi-check"
+        (onClick)="guardarPerfil()">
+      </p-button>
+    </ng-template>
+
+  </p-dialog>
+
+</div>

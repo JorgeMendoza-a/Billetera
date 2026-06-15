@@ -1,0 +1,92 @@
+<div class="login-wrapper">
+
+  <!-- PANEL IZQUIERDO decorativo -->
+  <div class="login-left">
+    <div class="brand">
+      <div class="brand-icon">◈</div>
+      <span class="brand-name">Billetera</span>
+    </div>
+    <div class="brand-slogan">
+      <h2>Tu dinero,<br>bajo control.</h2>
+      <p>Administra tus finanzas de forma segura, simple y en tiempo real.</p>
+    </div>
+    <div class="decoracion">
+      <div class="deco-circle c1"></div>
+      <div class="deco-circle c2"></div>
+      <div class="deco-circle c3"></div>
+    </div>
+  </div>
+
+  <!-- PANEL DERECHO — formulario -->
+  <div class="login-right">
+    <div class="login-box">
+
+      <div class="login-header">
+        <h3 class="login-titulo">Iniciar sesión</h3>
+        <p class="login-sub">Bienvenido de vuelta</p>
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-msg" *ngIf="error">
+        <i class="pi pi-exclamation-circle"></i>
+        {{ error }}
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="form-group">
+        <label>Correo electrónico</label>
+      
+<div class="input-icon-wrap">
+  <i class="pi pi-envelope input-icon"></i>
+  <input
+    pInputText
+    type="email"
+    placeholder="correo&#64;ejemplo.com"
+    [(ngModel)]="email"
+    class="input-con-icono" />
+</div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label>Contraseña</label>
+          <a href="#" class="olvidaste">¿Olvidaste tu contraseña?</a>
+        </div>
+        <p-password
+          [(ngModel)]="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          placeholder="Ingresa tu contraseña"
+          styleClass="pass-input">
+        </p-password>
+      </div>
+
+      <div class="recordar-row">
+        <p-checkbox
+          [(ngModel)]="recordarme"
+          [binary]="true"
+          inputId="recordarme">
+        </p-checkbox>
+        <label for="recordarme" class="recordar-lbl">Recordarme</label>
+      </div>
+
+      <p-button
+        label="Ingresar"
+        icon="pi pi-sign-in"
+        styleClass="btn-login"
+        [loading]="cargando"
+        (onClick)="iniciarSesion()">
+      </p-button>
+
+      <p-divider styleClass="login-divider"></p-divider>
+
+      <div class="hint-box">
+        <span class="hint-titulo">Datos de prueba</span>
+        <span class="hint-dato"><i class="pi pi-envelope"></i> jorge&#64;example.com</span>
+        <span class="hint-dato"><i class="pi pi-lock"></i> 1234</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>

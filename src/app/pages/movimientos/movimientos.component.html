@@ -1,0 +1,120 @@
+<div class="movimientos-container">
+
+  <div class="page-header">
+    <h2 class="page-title">Movimientos</h2>
+    <span class="page-sub">Historial completo de transacciones</span>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filtros-card">
+    <div class="filtros-row">
+
+      <div class="filtro-group">
+        <label>Buscar</label>
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input
+            pInputText
+            type="text"
+            placeholder="Descripción..."
+            [(ngModel)]="busqueda" />
+        </span>
+      </div>
+
+      <div class="filtro-group">
+        <label>Tipo</label>
+        <p-dropdown
+          [options]="tipos"
+          [(ngModel)]="tipoSeleccionado"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Todos">
+        </p-dropdown>
+      </div>
+
+      <div class="filtro-group">
+        <label>Categoría</label>
+        <p-dropdown
+          [options]="categorias"
+          [(ngModel)]="categoriaSeleccionada"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Todas">
+        </p-dropdown>
+      </div>
+
+      <div class="filtro-group filtro-btn">
+        <p-button
+          label="Limpiar"
+          icon="pi pi-filter-slash"
+          severity="secondary"
+          (onClick)="limpiarFiltros()">
+        </p-button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <p-table
+    [value]="movimientosFiltrados"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5, 10]"
+    styleClass="p-datatable-gridlines"
+    [tableStyle]="{'min-width': '100%'}">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Descripción</th>
+        <th>Fecha</th>
+        <th>Categoría</th>
+        <th>Tipo</th>
+        <th>Monto</th>
+        <th>Estado</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-mov>
+      <tr>
+        <td>
+          <div class="desc-cell">
+            <div class="mov-icon" [ngClass]="mov.tipo">
+              <i [class]="mov.tipo === 'ingreso' ? 'pi pi-arrow-down-left' : 'pi pi-arrow-up-right'"></i>
+            </div>
+            {{ mov.descripcion }}
+          </div>
+        </td>
+        <td>{{ mov.fecha }}</td>
+        <td>{{ mov.categoria }}</td>
+        <td>
+          <span class="tipo-badge" [ngClass]="mov.tipo">
+            {{ mov.tipo === 'ingreso' ? 'Ingreso' : 'Gasto' }}
+          </span>
+        </td>
+        <td>
+          <span class="monto-cell" [ngClass]="mov.tipo">
+            {{ mov.tipo === 'ingreso' ? '+' : '-' }}{{ mov.monto | currency:'USD':'symbol':'1.2-2' }}
+          </span>
+        </td>
+        <td>
+          <p-tag
+            [value]="mov.estado | titlecase"
+            [severity]="getSeverity(mov.estado)">
+          </p-tag>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" style="text-align:center; padding: 32px; color: #4a5e4a;">
+          <i class="pi pi-inbox" style="font-size:24px; display:block; margin-bottom:8px"></i>
+          No se encontraron movimientos
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+
+</div>
